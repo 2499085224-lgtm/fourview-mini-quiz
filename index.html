@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>教学数据判断</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="progress-bar" id="progress-bar" hidden>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <span class="progress-num" id="progress-num">1 / 8</span>
+    </div>
+
+    <!-- 极简首页：伪装成普通学情判断测评，不剧透陷阱 -->
+    <main id="screen-start" class="card start-card">
+      <h1>日常学情判断小测</h1>
+      <p class="start-sub">根据每次测验的班级数据，判断老师的做法是否合理。</p>
+      <div class="input-wrap">
+        <input id="input-pid" class="pid-input" type="text" maxlength="32" placeholder="请输入学号或姓名" autocomplete="off">
+        <p class="input-err" id="input-err" hidden>请先输入学号或姓名再开始</p>
+      </div>
+      <button id="btn-start" class="btn-primary btn-lg" type="button">开始</button>
+    </main>
+
+    <!-- 极简做题页：只有一句话 + 一张图 + 两个按钮 -->
+    <main id="screen-quiz" class="card" hidden>
+      <p class="q-text" id="q-text"></p>
+      <p class="q-claim" id="q-claim"></p>
+
+      <div class="svg-container" id="svg-container"></div>
+
+      <div class="options-grid" id="options-grid">
+        <button class="opt-btn" data-choice="maintain" type="button">对</button>
+        <button class="opt-btn" data-choice="wrong" type="button">不对</button>
+      </div>
+
+      <div class="feedback-box" id="feedback-box" hidden>
+        <p class="fb-text" id="fb-text"></p>
+        <button id="btn-next" class="btn-primary" type="button">下一题</button>
+      </div>
+    </main>
+
+    <!-- 训练结束 10 秒总结卡（仅训练模式出现） -->
+    <main id="screen-summary" class="card summary-card" hidden>
+      <h2>下次看成绩，多问这 3 句</h2>
+      <div class="summary-list">
+        <div class="summary-item">
+          <span class="sum-when">看平均分时</span>
+          <span class="sum-ask">有人掉队吗？</span>
+        </div>
+        <div class="summary-item">
+          <span class="sum-when">看总分高低时</span>
+          <span class="sum-ask">两班基础人数一样吗？</span>
+        </div>
+        <div class="summary-item">
+          <span class="sum-when">看百分比很高时</span>
+          <span class="sum-ask">还有人没算进去吗？</span>
+        </div>
+      </div>
+      <button id="btn-to-result" class="btn-primary btn-lg" type="button">记住了，看成绩</button>
+    </main>
+
+    <!-- 极简结果页 -->
+    <main id="screen-result" class="card start-card" hidden>
+      <h1 id="result-headline"></h1>
+      <p class="start-sub" id="result-summary"></p>
+      <div class="result-actions">
+        <button id="btn-copy" class="btn-primary btn-lg" type="button">一键复制结果（发微信）</button>
+        <button id="btn-export" class="btn-secondary" type="button">下载 CSV 文件</button>
+        <button id="btn-restart" class="btn-ghost" type="button">再来一次</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
